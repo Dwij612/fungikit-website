@@ -49,7 +49,7 @@
       <form class="stack" data-code-form novalidate>
         <div class="field">
           <label class="field__label" for="code">Access code</label>
-          <input class="field__input field__input--code num" id="code" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="code-hint code-error" required>
+          <input class="field__input field__input--code num" id="code" name="code" type="text" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="code-hint code-error" required>
           <p class="field__hint" id="code-hint">It's printed on the kit, under the QR code. You don't need it to look at studies — only to add one.</p>
           <p class="field__error" id="code-error" data-code-error hidden></p>
         </div>
@@ -76,7 +76,7 @@
           <div><dt>Session code</dt><dd class="num" data-b-code>—</dd></div>
           <div><dt>Recorded</dt><dd data-b-when>—</dd></div>
           <div><dt>Length</dt><dd data-b-length>—</dd></div>
-          <div><dt>Notes and markers</dt><dd data-b-events>—</dd></div>
+          <div><dt>Notes</dt><dd data-b-events>—</dd></div>
         </dl>
         <div class="bundle-card__chart" data-b-chart></div>
         <p class="note note--plain" data-b-demo hidden>This bundle came from the kit app's demo, so its data is made up. It can still be uploaded to try the website.</p>
@@ -144,9 +144,10 @@
       <div class="panel">
         <h2 id="s5-title" class="panel__h2" tabindex="-1">Preview</h2>
         <p>This is how your study looks on the website, <strong>including where each photo was taken</strong>.</p>
+        <button class="btn btn--outline btn--small preview__download" type="button" data-download-summary>Download summary</button>
       </div>
       <div class="preview" data-preview></div>
-      <div class="panel">
+      <div class="panel publish-bar">
         <p class="field__error" data-publish-error hidden></p>
         <!-- simulated upload: a short progress bar, then done. Nothing is sent. -->
         <div class="sim-progress" data-sim-progress hidden>

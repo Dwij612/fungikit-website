@@ -8,7 +8,7 @@ import { renderStudy } from "./study-view.js";
 import { createChart } from "./trace-chart.js";
 // import { say, celebrate } from "./mascot.js";   // mascot removed from the website (Dwij, 5 Oct 2026)
 import { MOCK, PHOTO_MAX, ROUTES, TEAM_EMAIL } from "./config.js";
-import { formatWhen, formatDuration } from "./ui.js";
+import { formatWhen, formatDuration, formatElapsed, download } from "./ui.js";
 import { esc } from "./study-view.js";
 
 const ORDER = ["code", "bundle", "photos", "notes", "preview"];
@@ -61,6 +61,7 @@ function setupNav() {
     // (mascot removed) if (ORDER[i + 1] === "preview") say("upload-preview", "Check it over. Publish when you're happy.", "ready");
   }));
   $("[data-publish]").addEventListener("click", onPublish);
+  $("[data-download-summary]").addEventListener("click", downloadSummary);
 }
 
 /* ---------------------------------------------------------------- 1. access code */
@@ -69,6 +70,13 @@ function setupCode() {
   const form = $("[data-code-form]");
   const input = $("#code");
   const err = $("[data-code-error]");
+  // The dash is added for you: type FUNGI and "-" appears before LAB (Dwij, 7 Oct 2026).
+  // Deleting right after the dash removes it rather than putting it straight back.
+  input.addEventListener("input", (e) => {
+    const raw = input.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
+    const deleting = (e.inputType || "").startsWith("delete");
+    input.value = raw.length > 5 || (raw.length === 5 && !deleting) ? `${raw.slice(0, 5)}-${raw.slice(5)}` : raw;
+  });
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!input.value.trim()) return fail("Type the access code printed on the kit.");
@@ -111,7 +119,9 @@ function setupBundle() {
     const b = r.bundle;
     draft = { code: b.code, name: b.name, started_at: b.started_at, length_s: b.length_s, events: b.events, csv: b.csv };
     $("[data-b-code]").textContent = b.code;
-    $("[data-b-when]").textContent = formatWhen(b.started_at);
+    const when = $("[data-b-when]");
+    when.textContent = dateOnly(b.started_at);
+    when.appendChild(Object.assign(document.createElement("span"), { className: "facts__time", textContent: time24(b.started_at) }));
     $("[data-b-length]").textContent = formatDuration(b.length_s * 1000);
     $("[data-b-events]").textContent = b.events.length ? String(b.events.length) : "None";
     $("[data-b-demo]").hidden = !b.demo;
@@ -251,4 +261,41 @@ async function onPublish() {
     btn.disabled = false;
     back.disabled = false;
   }
+}
+
+/* ---------------------------------------------------------------- dates, and the summary download */
+
+/** "6 Oct 2026" — the date itself, never "Yesterday" (Dwij, 7 Oct 2026). */
+function dateOnly(t) {
+  return new Date(t).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" });
+}
+
+/** "19:38" — 24-hour clock. */
+function time24(t) {
+  return new Date(t).toLocaleTimeString("en-AU", { hour: "2-digit", minute: "2-digit", hour12: false });
+}
+
+/** A plain-text summary of the study as it stands in the preview, saved to the phone. */
+function downloadSummary() {
+  if (!draft) return;
+  const s = currentStudy();
+  const lines = [
+    "FungiKit study summary",
+    "",
+    `Session code: ${s.code}`,
+    `Name shown: ${s.name || "(no name)"}`,
+    `Recorded: ${dateOnly(s.started_at)}, ${time24(s.started_at)}`,
+    `Length: ${formatDuration(s.length_s * 1000)}`,
+    "",
+    `Notes from the kit (${s.events.length || "none"}):`,
+    ...s.events.map((e) => `  ${formatElapsed(e.at_s * 1000)}  ${e.kind}${e.probe ? ` (probe ${e.probe})` : ""}${e.text ? `: ${e.text}` : ""}`),
+    "",
+    "What you noticed:",
+    `  ${s.notes || "(nothing written)"}`,
+    "",
+    `Photos (${s.photos.length || "none"}):`,
+    ...s.photos.map((p) => `  ${p.name} — ${placeText(p)}${p.taken_at ? ` — taken ${dateOnly(p.taken_at)}, ${time24(p.taken_at)}` : ""}`),
+    "",
+  ];
+  download(`${s.code}-summary.txt`, lines.join("\n"));
 }

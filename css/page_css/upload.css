@@ -41,3 +41,23 @@
 .sim-progress { display: grid; gap: var(--space-1); margin-top: var(--space-3); }
 .sim-progress progress { width: 100%; height: 0.75rem; accent-color: var(--purple); }
 .sim-progress__label { font-size: var(--step--1); font-weight: 600; }
+
+/* changes (Dwij, 7 Oct 2026) */
+/* step 2: the four facts in smaller type; Recorded shows the date, then the 24-hour time on its own line */
+.bundle-card .facts > div { padding: var(--space-2) var(--space-3); }
+.bundle-card .facts dt { font-size: 0.75rem; }
+.bundle-card .facts dd { font-size: var(--step--1); line-height: 1.35; }
+.bundle-card .facts dd.num { font-size: var(--step-0); }
+.facts__time { display: block; font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+
+/* step 5: more room around the dashed preview line, and a thinner line */
+.preview { margin-top: var(--space-7); outline-width: 0.125rem; outline-offset: 0.75rem; }
+.step .preview + .panel { margin-top: var(--space-7); }
+.preview__download { margin-top: var(--space-3); }
+
+/* step 5: the box around Change something / Publish is shorter; Publish is the bigger button */
+.publish-bar { padding-block: var(--space-3); }
+.publish-bar .step__nav { margin-top: 0; }
+.publish-bar .field__error, .publish-bar .sim-progress { margin: 0 0 var(--space-3) 0; }
+.publish-bar [data-publish] { flex: 1 1 auto; max-width: 16rem; }
+.publish-bar [data-back] { white-space: nowrap; flex: none; padding-inline: var(--space-3); }
