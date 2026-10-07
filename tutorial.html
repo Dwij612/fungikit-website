@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Unlisted, not private (W-19): kept out of search engines; anyone with the link can read it. -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#02005F">
+  <title>How to set up the kit — The Underground Brain Project</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="preload" href="assets/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/page_css/help.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+
+<body data-page="help">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="wordmark wordmark--site" href="index.html">The Underground Brain Project</a>
+    </div>
+    <!-- main navigation is added by js/modules/shell.js (same on every page) -->
+  </header>
+
+  <main id="main" class="site-main" tabindex="-1">
+
+    <!-- ===== W4 Tutorial (W-11): the kit app's Help page, reachable before joining the kit. F-34 – F-36. Placement advice from published studies (sources at the bottom) ===== -->
+    <!-- Help topics open and close (Dwij, 5 Oct 2026): each heading is a button (js/modules/accordion.js).
+         Without JavaScript every topic stays open. Each topic has an id, so tutorial.html#tips opens that one. -->
+    <section class="panel" aria-labelledby="help-title">
+      <p class="eyebrow">Help</p>
+      <h1 id="help-title" class="panel__title">Setting up the kit</h1>
+      <p class="panel__lead">Tap a topic to open it.</p>
+    </section>
+
+    <section class="panel topic" id="steps" aria-labelledby="steps-title" data-topic data-open>
+      <h2 id="steps-title" class="panel__h2 topic__h" data-topic-heading>The five steps</h2>
+      <div class="topic__body" id="steps-body" data-topic-body>
+      <p>Five steps, the same as the card in the box. Tick each one as you go. This page also works before your phone joins the kit.</p>
+
+      <!-- where things go: pixel drawing in the kit's own retro style (3 Oct 2026, replaces the earlier vector sketch).
+           Generated on a 64 × 46 grid; each block is one <path>, colours from base.css. Labelled in words as well. -->
+      <figure class="placement">
+        <svg viewBox="0 0 320 230" shape-rendering="crispEdges" role="img" aria-labelledby="pl-title pl-desc"><title id="pl-title">Where the pins go</title><desc id="pl-desc">Probes 1 and 2 go into the stem from either side. Probe 3 goes into the top of the cap. Probe 4 goes into the gills under the cap, from below. The reference pin, R, goes into the soil next to the mushroom, not into the mushroom.</desc><path d="M50 5h25v5h-25zM50 10h5v5h-5zM70 10h5v5h-5zM50 15h5v5h-5zM70 15h5v5h-5zM50 20h5v5h-5zM70 20h5v5h-5zM50 25h25v5h-25zM130 25h55v5h-55zM115 30h15v5h-15zM185 30h15v5h-15zM100 35h15v5h-15zM200 35h15v5h-15zM95 40h5v5h-5zM215 40h5v5h-5zM85 45h5v5h-5zM220 45h10v5h-10zM80 50h5v5h-5zM230 50h5v5h-5zM75 55h5v5h-5zM235 55h5v5h-5zM70 60h5v5h-5zM240 60h5v5h-5zM65 65h5v5h-5zM245 65h5v5h-5zM65 70h5v5h-5zM245 70h5v5h-5zM60 75h5v5h-5zM250 75h5v5h-5zM60 80h5v5h-5zM250 80h5v5h-5zM60 85h5v5h-5zM250 85h5v5h-5zM60 90h5v5h-5zM250 90h5v5h-5zM60 95h5v5h-5zM250 95h5v5h-5zM60 100h5v5h-5zM250 100h5v5h-5zM65 105h70v5h-70zM185 105h50v5h-50zM240 105h10v5h-10zM130 110h5v5h-5zM185 110h5v5h-5zM250 110h25v5h-25zM80 115h25v5h-25zM130 115h5v5h-5zM185 115h5v5h-5zM250 115h5v5h-5zM270 115h5v5h-5zM80 120h5v5h-5zM100 120h5v5h-5zM130 120h5v5h-5zM185 120h5v5h-5zM250 120h5v5h-5zM270 120h5v5h-5zM25 125h25v5h-25zM80 125h5v5h-5zM100 125h5v5h-5zM185 125h5v5h-5zM250 125h5v5h-5zM270 125h5v5h-5zM25 130h5v5h-5zM45 130h5v5h-5zM80 130h5v5h-5zM100 130h5v5h-5zM130 130h5v5h-5zM185 130h5v5h-5zM250 130h25v5h-25zM25 135h5v5h-5zM45 135h5v5h-5zM80 135h25v5h-25zM130 135h5v5h-5zM185 135h5v5h-5zM215 135h25v5h-25zM25 140h5v5h-5zM45 140h5v5h-5zM130 140h5v5h-5zM185 140h5v5h-5zM215 140h5v5h-5zM235 140h5v5h-5zM25 145h25v5h-25zM130 145h5v5h-5zM215 145h5v5h-5zM235 145h5v5h-5zM125 150h5v5h-5zM190 150h5v5h-5zM215 150h5v5h-5zM235 150h5v5h-5zM125 155h5v5h-5zM190 155h5v5h-5zM215 155h25v5h-25zM120 160h5v5h-5zM195 160h5v5h-5zM20 165h15v5h-15zM40 165h260v5h-260zM15 170h5v5h-5zM300 170h5v5h-5zM15 175h5v5h-5zM300 175h5v5h-5zM15 180h5v5h-5zM300 180h5v5h-5zM15 185h5v5h-5zM300 185h5v5h-5zM15 190h5v5h-5zM300 190h5v5h-5zM15 195h5v5h-5zM300 195h5v5h-5zM15 200h5v5h-5zM300 200h5v5h-5zM15 205h5v5h-5zM300 205h5v5h-5zM15 210h5v5h-5zM300 210h5v5h-5zM15 215h5v5h-5zM300 215h5v5h-5zM15 220h5v5h-5zM300 220h5v5h-5zM20 225h280v5h-280z" style="fill:var(--ink)"/><path d="M55 10h15v5h-15zM55 15h15v5h-15zM55 20h15v5h-15z" style="fill:var(--probe-3)"/><path d="M75 30h5v5h-5zM80 35h5v5h-5zM85 40h5v5h-5zM90 45h5v5h-5zM95 50h5v5h-5zM100 55h5v5h-5zM225 100h10v5h-10zM235 105h5v5h-5zM240 110h10v5h-10zM105 125h40v5h-40zM175 145h40v5h-40zM35 150h5v5h-5zM35 155h5v5h-5zM35 160h5v5h-5zM35 165h5v5h-5zM35 170h5v5h-5zM35 175h5v5h-5z" fill="#7C7A96"/><path d="M130 30h35v5h-35zM115 35h35v5h-35zM155 35h15v5h-15zM100 40h45v5h-45zM160 40h15v5h-15zM95 45h45v5h-45zM165 45h15v5h-15zM85 50h10v5h-10zM100 50h5v5h-5zM120 50h25v5h-25zM160 50h25v5h-25zM80 55h20v5h-20zM125 55h25v5h-25zM155 55h35v5h-35zM75 60h25v5h-25zM125 60h65v5h-65zM70 65h30v5h-30zM125 65h65v5h-65zM70 70h35v5h-35zM120 70h25v5h-25zM150 70h40v5h-40zM65 75h15v5h-15zM85 75h55v5h-55zM155 75h40v5h-40zM65 80h10v5h-10zM90 80h50v5h-50zM155 80h60v5h-60zM65 85h10v5h-10zM90 85h55v5h-55zM150 85h75v5h-75zM65 90h15v5h-15zM85 90h145v5h-145z" style="fill:var(--cap)"/><path d="M165 30h20v5h-20zM170 35h30v5h-30zM175 40h40v5h-40zM180 45h40v5h-40zM185 50h45v5h-45zM190 55h5v5h-5zM210 55h25v5h-25zM215 60h25v5h-25zM215 65h30v5h-30zM215 70h30v5h-30zM210 75h40v5h-40zM215 80h35v5h-35zM225 85h25v5h-25zM230 90h20v5h-20z" fill="#6E3FC0"/><path d="M150 35h5v5h-5zM145 40h15v5h-15zM140 45h25v5h-25zM105 50h15v5h-15zM145 50h15v5h-15zM105 55h20v5h-20zM150 55h5v5h-5zM195 55h15v5h-15zM100 60h25v5h-25zM190 60h25v5h-25zM100 65h25v5h-25zM190 65h25v5h-25zM105 70h15v5h-15zM145 70h5v5h-5zM190 70h25v5h-25zM80 75h5v5h-5zM140 75h15v5h-15zM195 75h15v5h-15zM75 80h15v5h-15zM140 80h15v5h-15zM75 85h15v5h-15zM145 85h5v5h-5zM80 90h5v5h-5z" style="fill:var(--lavender-50)"/><path d="M65 95h5v5h-5zM75 95h5v5h-5zM85 95h5v5h-5zM95 95h5v5h-5zM105 95h5v5h-5zM115 95h5v5h-5zM125 95h5v5h-5zM135 95h5v5h-5zM145 95h5v5h-5zM155 95h5v5h-5zM165 95h5v5h-5zM175 95h5v5h-5zM185 95h5v5h-5zM195 95h5v5h-5zM205 95h5v5h-5zM215 95h5v5h-5zM225 95h5v5h-5zM235 95h5v5h-5zM245 95h5v5h-5zM65 100h5v5h-5zM75 100h5v5h-5zM85 100h5v5h-5zM95 100h5v5h-5zM105 100h5v5h-5zM115 100h5v5h-5zM125 100h5v5h-5zM135 100h5v5h-5zM145 100h5v5h-5zM155 100h5v5h-5zM165 100h5v5h-5zM175 100h5v5h-5zM185 100h5v5h-5zM195 100h5v5h-5zM205 100h5v5h-5zM215 100h5v5h-5zM235 100h5v5h-5zM245 100h5v5h-5z" fill="#D7C9EE"/><path d="M70 95h5v5h-5zM80 95h5v5h-5zM90 95h5v5h-5zM100 95h5v5h-5zM110 95h5v5h-5zM120 95h5v5h-5zM130 95h5v5h-5zM140 95h5v5h-5zM150 95h5v5h-5zM160 95h5v5h-5zM170 95h5v5h-5zM180 95h5v5h-5zM190 95h5v5h-5zM200 95h5v5h-5zM210 95h5v5h-5zM220 95h5v5h-5zM230 95h5v5h-5zM240 95h5v5h-5zM70 100h5v5h-5zM80 100h5v5h-5zM90 100h5v5h-5zM100 100h5v5h-5zM110 100h5v5h-5zM120 100h5v5h-5zM130 100h5v5h-5zM140 100h5v5h-5zM150 100h5v5h-5zM160 100h5v5h-5zM170 100h5v5h-5zM180 100h5v5h-5zM190 100h5v5h-5zM200 100h5v5h-5zM210 100h5v5h-5zM220 100h5v5h-5zM240 100h5v5h-5z" fill="#B9A3E0"/><path d="M135 105h40v5h-40zM135 110h40v5h-40zM135 115h40v5h-40zM135 120h40v5h-40zM145 125h30v5h-30zM135 130h40v5h-40zM135 135h40v5h-40zM135 140h40v5h-40zM135 145h40v5h-40zM130 150h50v5h-50zM130 155h50v5h-50zM125 160h60v5h-60z" style="fill:var(--stem)"/><path d="M175 105h10v5h-10zM175 110h10v5h-10zM175 115h10v5h-10zM175 120h10v5h-10zM175 125h10v5h-10zM175 130h10v5h-10zM175 135h10v5h-10zM175 140h10v5h-10zM180 150h10v5h-10zM180 155h10v5h-10zM185 160h10v5h-10z" fill="#DCCFB6"/><path d="M255 115h15v5h-15zM255 120h15v5h-15zM255 125h15v5h-15z" style="fill:var(--probe-4)"/><path d="M85 120h15v5h-15zM85 125h15v5h-15zM85 130h15v5h-15z" style="fill:var(--probe-1)"/><path d="M30 130h15v5h-15zM30 135h15v5h-15zM30 140h15v5h-15z" style="fill:var(--white)"/><path d="M220 140h15v5h-15zM220 145h15v5h-15zM220 150h15v5h-15z" style="fill:var(--probe-2)"/><path d="M20 170h15v5h-15zM40 170h260v5h-260zM20 175h15v5h-15zM40 175h260v5h-260zM20 180h175v5h-175zM200 180h100v5h-100zM20 185h30v5h-30zM60 185h180v5h-180zM245 185h55v5h-55zM20 190h90v5h-90zM120 190h180v5h-180zM20 195h160v5h-160zM185 195h115v5h-115zM20 200h60v5h-60zM85 200h180v5h-180zM270 200h30v5h-30zM20 205h190v5h-190zM220 205h80v5h-80zM20 210h40v5h-40zM65 210h80v5h-80zM150 210h150v5h-150zM20 215h75v5h-75zM100 215h130v5h-130zM235 215h40v5h-40zM280 215h20v5h-20zM20 220h280v5h-280z" style="fill:var(--soil)"/><path d="M195 180h5v5h-5zM50 185h10v5h-10zM240 185h5v5h-5zM110 190h10v5h-10zM180 195h5v5h-5zM80 200h5v5h-5zM265 200h5v5h-5zM210 205h10v5h-10zM60 210h5v5h-5zM145 210h5v5h-5zM95 215h5v5h-5zM230 215h5v5h-5zM275 215h5v5h-5z" style="fill:var(--soil-dark)"/><text x="75" y="134.5" text-anchor="end" class="placement__label">1</text><text x="245" y="154.5" text-anchor="start" class="placement__label">2</text><text x="45" y="24.5" text-anchor="end" class="placement__label">3</text><text x="280" y="129.5" text-anchor="start" class="placement__label">4</text><text x="20" y="144.5" text-anchor="end" class="placement__label">R</text></svg>
+        <figcaption>Probes 1 and 2 in the stem. Probe 3 in the top of the cap, probe 4 in the gills underneath. Keep them a few centimetres apart. The reference pin (R) goes in the soil.</figcaption>
+      </figure>
+
+      <p class="progress" data-progress aria-live="polite">0 of 5 done</p>
+
+      <ol class="steps" data-steps>
+        <li class="step">
+          <label class="check check--step"><input type="checkbox" data-step-check><span class="check__box" aria-hidden="true"></span>
+            <span><strong class="step__title">1. Pick a mushroom</strong>
+            <span class="step__body">One that's still growing in its soil, firm and not dried out. Bigger mushrooms are easier: there's more room for the pins.</span></span>
+          </label>
+        </li>
+        <li class="step">
+          <label class="check check--step"><input type="checkbox" data-step-check><span class="check__box" aria-hidden="true"></span>
+            <span><strong class="step__title">2. Clean the pin tips</strong>
+            <span class="step__body">Wipe each tip with a clean, damp cloth and let it dry. Dirty tips give a weaker signal.</span></span>
+          </label>
+        </li>
+        <li class="step">
+          <label class="check check--step"><input type="checkbox" data-step-check><span class="check__box" aria-hidden="true"></span>
+            <span><strong class="step__title">3. Reference pin in the soil</strong>
+            <span class="step__body">The white pin goes into the soil next to the mushroom — not into the mushroom. Every probe is measured against it.</span></span>
+          </label>
+        </li>
+        <li class="step">
+          <label class="check check--step"><input type="checkbox" data-step-check><span class="check__box" aria-hidden="true"></span>
+            <span><strong class="step__title">4. Probes into the stem and cap</strong>
+            <span class="step__body">Two in the stem, one in the top of the cap and one in the gills underneath, a few centimetres apart (closer on a small mushroom). Push each one in gently, about halfway. If a cap is too soft, use the stem.</span></span>
+          </label>
+        </li>
+        <li class="step">
+          <label class="check check--step"><input type="checkbox" data-step-check><span class="check__box" aria-hidden="true"></span>
+            <span><strong class="step__title">5. Switch on and connect</strong>
+            <span class="step__body">Switch the kit on and wait about 40 seconds. Scan the Wi-Fi QR code on the card. The kit's own pages open at <span class="num">http://10.42.0.1</span>.</span></span>
+          </label>
+        </li>
+      </ol>
+      </div>
+    </section>
+
+    <!-- tips from the studies, in plain words -->
+    <section class="panel topic" id="tips" aria-labelledby="tips-title" data-topic>
+      <h2 id="tips-title" class="panel__h2 topic__h" data-topic-heading>For a cleaner signal</h2>
+      <div class="topic__body" id="tips-body" data-topic-body>
+      <ul class="tips">
+        <li><strong>Give it a couple of minutes.</strong> Right after the pins go in, the lines wander while things settle. FungiKit waits about 2 minutes before it suggests anything.</li>
+        <li><strong>Hands off while it records.</strong> Touching or bumping the kit makes spikes that aren't the mushroom. Scientists even pause their recordings when they open the box.</li>
+        <li><strong>Keep the wires slack.</strong> A wire that pulls on a pin moves it, and that shows up on the line.</li>
+        <li><strong>Keep it damp.</strong> Mushrooms dry out fast. The scientists keep theirs in humid boxes.</li>
+        <li><strong>Keep away from chargers and appliances.</strong> They give off electrical noise the probes can pick up.</li>
+        <li><strong>Be patient.</strong> The signals are tiny and slow. A quiet line is a result too.</li>
+      </ul>
+      </div>
+    </section>
+
+    <section class="panel topic" id="video" aria-labelledby="video-title" data-topic>
+      <h2 id="video-title" class="panel__h2 topic__h" data-topic-heading>Watch it done</h2>
+      <div class="topic__body" id="video-body" data-topic-body>
+      <!-- W-12: the full setup video lives here; the kit keeps a cut-down copy (F-36) -->
+      <div class="placeholder video-ph">
+        <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>
+        <span>Setup video plays here.<br>Not filmed yet.</span>
+      </div>
+      </div>
+    </section>
+
+    <!-- F-35: words people may not know (GEN05 asked "what is the difference between ground and soil?") -->
+    <section class="panel topic" id="words" aria-labelledby="words-title" data-topic>
+      <h2 id="words-title" class="panel__h2 topic__h" data-topic-heading>Words you'll see</h2>
+      <div class="topic__body" id="words-body" data-topic-body>
+      <dl class="glossary">
+        <div><dt>Probe</dt><dd>One of the four thin pins that go into the mushroom. Each one gets its own line on the screen.</dd></div>
+        <div><dt>Reference pin</dt><dd>The white pin that goes in the soil. Every probe is measured against it. You may hear it called "ground" — it has nothing to do with the ground you walk on.</dd></div>
+        <div><dt>Settling</dt><dd>The first couple of minutes after the pins go in, when the lines wander before they steady.</dd></div>
+        <div><dt>Unusual activity</dt><dd>When a probe suddenly moves much more than it did over the last few minutes. FungiKit beeps and marks it on that probe's line.</dd></div>
+        <div><dt>Millivolt (mV)</dt><dd>A thousandth of a volt. Mushroom signals are smaller still.</dd></div>
+        <div><dt>Sonification</dt><dd>Turning the signal into sound. One minute of recording plays as one second.</dd></div>
+        <div><dt>Session code</dt><dd>A short code like FK-7Q2M that names one recording, so the website can match your photos to it.</dd></div>
+      </dl>
+      </div>
+    </section>
+
+    <section class="panel topic" id="sources" aria-labelledby="src-title" data-topic>
+      <h2 id="src-title" class="panel__h2 topic__h" data-topic-heading>Where this advice comes from</h2>
+      <div class="topic__body" id="sources-body" data-topic-body>
+      <ul class="sources">
+        <li>Pins in the stem and cap, a few centimetres apart: Adamatzky, <cite>On spiking behaviour of oyster fungi</cite>, Scientific Reports, 2018.</li>
+        <li>Pausing recordings when the box is opened, and keeping fungi humid: <cite>Detection of electrical signals in fungal mycelia in response to external stimuli</cite>, iScience, 2025.</li>
+        <li>How small the signals are, and why where you measure matters: Buffi and colleagues, <cite>Electrical signaling in fungi: past and present challenges</cite>, FEMS Microbiology Reviews, 2025.</li>
+        <li>Cleaning the tips and the reference pin in the soil: the FungiKit project team.</li>
+      </ul>
+      </div>
+    </section>
+
+    <p class="help-link"><a href="about.html">About the project</a> · <a href="upload.html">Upload a recording</a></p>
+
+
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="site-foot__inner">
+      <p>The Underground Brain Project · UQ MycoWave</p>
+      <p><a href="about.html#privacy">Privacy</a> · <a href="about.html#remove">Removing a study</a> · <a href="team.html">Team</a></p>
+    </div>
+  </footer>
+
+  <!-- (the mushroom dock was removed from the website, Dwij 5 Oct 2026) -->
+  <noscript>
+    <p class="noscript">This website needs JavaScript. Turn it on in your browser settings and reload this page.</p>
+  </noscript>
+</body>
+</html>

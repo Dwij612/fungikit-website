@@ -1,0 +1,2 @@
+/* study.css — W2a Study page. (Most of it is in site.css, shared with the upload preview.) */
+[data-study] > .panel + .panel { margin-top: var(--space-4); }

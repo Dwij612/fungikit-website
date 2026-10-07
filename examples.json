@@ -1,0 +1,32 @@
+{
+  "version": 2,
+  "note": "Example studies shown on the mock website. Real recordings from the thesis (Thesis/Test_1, Thesis/Test_2). Photos are the original files, with their own location data.",
+  "studies": [
+    {
+      "id": "s-test-2",
+      "code": "TEST-2",
+      "title": "Test 2",
+      "name": "Dwij",
+      "started_at": "2026-08-30T18:27:03+10:00",
+      "length_s": 165864,
+      "csv": null,
+      "csv_missing_note": "The recording's data file (record20260830182703.csv, 13 MB) isn't on the website yet.",
+      "photos": ["examples/test-2/setup_close.jpg", "examples/test-2/setup_wide.jpg", "examples/test-2/end_dry.jpg"],
+      "notes": "First unattended two-day run (46 h 04 min), on a Raspberry Pi 5 with the ADS1219.\nProbe 1 in the flesh of the mushroom, probe 2 in the substrate, probe 3 in the gills, probe 4 in the substrate; the reference in the substrate.\nThe logger ran the whole time without a gap. The substrate electrodes lost contact within 17 hours, and from hour 39 all four probes read the same value. Overnight, one probe picked up an appliance switching every 140 seconds.",
+      "events": []
+    },
+    {
+      "id": "s-test-1",
+      "code": "TEST-1",
+      "title": "Test 1",
+      "name": "Dwij",
+      "started_at": "2026-08-06T12:00:00+10:00",
+      "date_only": true,
+      "length_s": 8219,
+      "csv": "examples/test-1/record-2026-07-08-04-23-02.csv",
+      "photos": [],
+      "notes": "First recording on the Raspberry Pi kit, 2 h 17 min. Four electrodes in the specimen, the reference in the substrate.\nThe first 40 minutes are the electrodes settling; 97 minutes of steady recording follow.\nRecorded on 6 August 2026 — the times inside the file say 8 July because the Pi's clock wasn't set then.",
+      "events": []
+    }
+  ]
+}
