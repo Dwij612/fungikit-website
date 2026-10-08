@@ -9,11 +9,15 @@
       "name": "Dwij",
       "started_at": "2026-08-30T18:27:03+10:00",
       "length_s": 165864,
-      "csv": null,
-      "csv_missing_note": "The recording's data file (record20260830182703.csv, 13 MB) isn't on the website yet.",
-      "photos": ["examples/test-2/setup_close.jpg", "examples/test-2/setup_wide.jpg", "examples/test-2/end_dry.jpg"],
+      "csv": "examples/test-2/record-2026-08-30-18-27-03-every5s.csv",
+      "photos": [
+        "examples/test-2/setup_close.jpg",
+        "examples/test-2/setup_wide.jpg",
+        "examples/test-2/end_dry.jpg"
+      ],
       "notes": "First unattended two-day run (46 h 04 min), on a Raspberry Pi 5 with the ADS1219.\nProbe 1 in the flesh of the mushroom, probe 2 in the substrate, probe 3 in the gills, probe 4 in the substrate; the reference in the substrate.\nThe logger ran the whole time without a gap. The substrate electrodes lost contact within 17 hours, and from hour 39 all four probes read the same value. Overnight, one probe picked up an appliance switching every 140 seconds.",
-      "events": []
+      "events": [],
+      "data_note": "One reading every 5 seconds (the kit recorded one a second; the full 13 MB file is in the thesis folder)."
     },
     {
       "id": "s-test-1",

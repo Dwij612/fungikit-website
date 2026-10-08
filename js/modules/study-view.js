@@ -2,6 +2,7 @@
 // preview is exactly the page others will see.
 
 import { createChart } from "./trace-chart.js";
+import { setupListen } from "./listen.js";
 import { parseCSV, bucket } from "./bundle.js";
 import { placeText, mapLink } from "./photos.js";
 import { notesFor, toABC, describe, SETTINGS } from "./score.js";
@@ -24,6 +25,7 @@ export function renderStudy(root, s, { preview = false } = {}) {
   const lenMs = (s.length_s || 0) * 1000;
   const photoCount = (s.photos || []).length;
   const located = (s.photos || [])[0];
+  let stopListen = null;
 
   root.innerHTML = `
     <section class="panel" aria-labelledby="st-title">
@@ -49,6 +51,25 @@ export function renderStudy(root, s, { preview = false } = {}) {
           <li class="tl tl--${e.kind}"><span class="tl__time num">${hms(e.at_s)}</span><span class="tl__kind">${KIND[e.kind] || e.kind}</span><span class="tl__text">${esc(e.text)}</span></li>`).join("")}
         </ol>
       </details>` : ""}
+    </section>
+
+    <section class="panel" aria-labelledby="st-listen"${noData ? " hidden" : ""}>
+      <h2 id="st-listen" class="panel__h2">Listen</h2>
+      <p>The signal as sound: each probe is its own voice, and higher activity plays higher notes. The purple line on the graph above follows along.</p>
+      <fieldset class="choice choice--inline">
+        <legend class="field__label">Speed</legend>
+        <div class="choice__row" data-listen-speeds></div>
+      </fieldset>
+      <fieldset class="choice choice--inline">
+        <legend class="field__label">Probes to hear</legend>
+        ${[1, 2, 3, 4].map((p) => `<label><input type="checkbox" name="listen-probe-${s.id}" value="${p}" checked> Probe ${p}</label>`).join("")}
+      </fieldset>
+      <div class="listen-bar">
+        <button class="btn btn--primary" type="button" data-listen-play aria-pressed="false">Play</button>
+        <span class="num listen-bar__clock" data-listen-clock>0:00 / 0:00</span>
+        <button class="btn btn--outline btn--small" type="button" data-listen-test>Test sound</button>
+      </div>
+      <p class="field__hint" data-listen-hint hidden role="status">No sound? Check your phone isn't on silent and the volume is up, then tap Test sound.</p>
     </section>
 
     <section class="panel" aria-labelledby="st-photos">
@@ -92,6 +113,7 @@ export function renderStudy(root, s, { preview = false } = {}) {
     const t0 = data.t[0], t1 = data.t[data.t.length - 1];
     chart.setData(bucket(data, 240), t0 * 1000, t1 * 1000);
     chart.setEvents((s.events || []).map((e) => ({ kind: e.kind, at: e.at_s * 1000, label: e.text, probe: e.probe })));
+    stopListen = setupListen(root, data, chart, s.id);
   }
 
   // photos: the original files, with what their metadata says
@@ -121,7 +143,7 @@ export function renderStudy(root, s, { preview = false } = {}) {
   // sheet music
   if (!noData) setupScore(root, s, data);
 
-  return () => urls.forEach((u) => URL.revokeObjectURL(u));
+  return () => { stopListen?.(); urls.forEach((u) => URL.revokeObjectURL(u)); };
 }
 
 /* ---------------------------------------------------------------- sheet music */

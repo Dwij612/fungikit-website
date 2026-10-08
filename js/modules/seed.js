@@ -9,7 +9,8 @@
 
 import { checkPhoto } from "./photos.js";
 
-export const SEED_VERSION = 4;           // bump to replace the examples in browsers that already have older ones
+export const SEED_VERSION = 5;           // 5: Test 2 has its data (8 Oct 2026)
+// was 4           // bump to replace the examples in browsers that already have older ones
 
 export async function makeSeedStudies() {
   const manifest = await (await fetch("examples/examples.json", { cache: "no-store" })).json();
