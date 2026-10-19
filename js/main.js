@@ -18,6 +18,6 @@ initShell();
 // initMascot();
 
 const page = document.body.dataset.page;
-(PAGES[page] || (() => Promise.resolve()))().catch((err) => console.error("[FungiKit website] page failed to start:", err));
+(PAGES[page] || (() => Promise.resolve()))().catch((err) => console.error("[MycoKit website] page failed to start:", err));
 
-if (MOCK) console.info("[FungiKit website] Uploads are simulated: nothing is sent anywhere; shared studies stay in this browser.");
+if (MOCK) console.info("[MycoKit website] Uploads are simulated: nothing is sent anywhere; shared studies stay in this browser.");

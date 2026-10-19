@@ -10,15 +10,15 @@ const MAX_MB = 60;
 /** Reads a bundle file. Resolves to { ok: true, bundle } or { ok: false, why } with a plain-words reason. */
 export async function readBundle(file) {
   if (!file) return { ok: false, why: "No file was chosen." };
-  if (file.size > MAX_MB * 1024 * 1024) return { ok: false, why: `That file is over ${MAX_MB} MB, too big to be a FungiKit bundle.` };
+  if (file.size > MAX_MB * 1024 * 1024) return { ok: false, why: `That file is over ${MAX_MB} MB, too big to be a MycoKit bundle.` };
   let b;
   try {
     b = JSON.parse(await file.text());
   } catch {
-    return { ok: false, why: "That file is not a FungiKit bundle. Look for the file ending in .fungikit.json in your downloads." };
+    return { ok: false, why: "That file is not a MycoKit bundle. Look for the file ending in .mycokit.json in your downloads." };
   }
   if (!b || !FORMATS.includes(b.format)) {
-    return { ok: false, why: "That file is not a FungiKit bundle. Look for the file ending in .fungikit.json in your downloads." };
+    return { ok: false, why: "That file is not a MycoKit bundle. Look for the file ending in .mycokit.json in your downloads." };
   }
   if (!b.session_code || typeof b.csv !== "string") return { ok: false, why: "That bundle is incomplete — it has no session code or no data. Make it again on the kit." };
   const data = parseCSV(b.csv);

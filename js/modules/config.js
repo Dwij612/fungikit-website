@@ -15,7 +15,7 @@ export const ACCESS_CODE = "FUNGI-LAB";
 export const TEAM_CODE = "TEAM-2026";
 
 // Removing a study: contributors email the team (Dwij, 5 Oct 2026). PLACEHOLDER — put the real address here.
-export const TEAM_EMAIL = "fungikit-team@example.org";
+export const TEAM_EMAIL = "mycokit-team@example.org";
 
 // The project's iNaturalist page (W-13).
 export const INAT_URL = "https://www.inaturalist.org/projects/the-underground-brain-mycowave-recordings";

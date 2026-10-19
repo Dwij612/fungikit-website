@@ -113,7 +113,7 @@ function setupBundle() {
       $("[data-bundle-card]").hidden = true;
       next.disabled = true;
       draft = null;
-      // (mascot removed) say("bundle-bad", "That's not the file from the kit. Look for one ending in .fungikit.json.", "alert");
+      // (mascot removed) say("bundle-bad", "That's not the file from the kit. Look for one ending in .mycokit.json.", "alert");
       return;
     }
     const b = r.bundle;
@@ -280,7 +280,7 @@ function downloadSummary() {
   if (!draft) return;
   const s = currentStudy();
   const lines = [
-    "FungiKit study summary",
+    "MycoKit study summary",
     "",
     `Session code: ${s.code}`,
     `Name shown: ${s.name || "(no name)"}`,

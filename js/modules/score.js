@@ -84,7 +84,7 @@ function rests(n) {
 }
 
 /** notes → ABC text for a grand staff. */
-export function toABC(notes, { title = "FungiKit study", subtitle = "" } = {}, s = SETTINGS) {
+export function toABC(notes, { title = "MycoKit study", subtitle = "" } = {}, s = SETTINGS) {
   const n = notes.length;
   const voiceOf = (m) => (m >= 60 ? 0 : 1);   // 0 = right hand (treble), 1 = left hand (bass)
 
@@ -127,7 +127,7 @@ export function toABC(notes, { title = "FungiKit study", subtitle = "" } = {}, s
     "X:1",
     `T:${title.replace(/[\r\n]/g, " ")}`,
     subtitle ? `T:${subtitle.replace(/[\r\n]/g, " ")}` : null,
-    "C:FungiKit · 1 note = 1 minute",
+    "C:MycoKit · 1 note = 1 minute",
     "M:4/4",
     "L:1/16",
     `Q:1/4=${s.tempo}`,

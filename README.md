@@ -1,6 +1,6 @@
-# FungiKit — project website (uploads simulated)
+# MycoKit — project website (uploads simulated)
 
-The online half of FungiKit: where people look at shared studies and upload their own, after recording on the kit.
+The online half of MycoKit: where people look at shared studies and upload their own, after recording on the kit.
 **Mobile first**, same look as the kit app (`Final_UI`).
 
 > **Uploads are simulated, by design (Dwij, 5 Oct 2026).** Every page and the whole sharing flow work, with two
@@ -22,7 +22,7 @@ behind it (it was decided after the interviews), so its pages stay marked design
 | W2 Studies | `studies.html` | W-10 gallery, newest first |
 | W2a A study | `study.html?id=…` | W-09 photos · date · trace · notes · place; W-14 CSV; **sheet music** (W-17) |
 | W3 Upload | `upload.html` | W-01 access code · W-02 bundle · W-03 photos · W-04 notes · W-06 preview · publish |
-| W4 Tutorial | `tutorial.html` | W-11 (the kit app's Help page, reachable before joining the kit) · W-12 video placeholder |
+| W4 Tutorial | `tutorial.html` | W-11 (the kit app's Help page, reachable before joining the kit) |
 | W5 About | `about.html` | W-13 iNaturalist link · W-08 privacy · W-07 removing a study |
 | Team | `team.html` (footer link only) | W-21 hide a study · W-20 choose for iNaturalist · remove for good |
 
@@ -98,7 +98,7 @@ Open <http://localhost:8000/>. Codes: access code **FUNGI-LAB**, team code **TEA
 **About → Clear what I've shared** brings the examples back and forgets studies shared from that browser
 (use it between participants).
 
-A bundle to upload: on the kit app, **Prepare upload** saves `FK-XXXX.fungikit.json`. The kit app's demo bundles
+A bundle to upload: on the kit app, **Prepare upload** saves `FK-XXXX.mycokit.json`. The kit app's demo bundles
 work too (marked as demo data).
 
 ## Files
@@ -130,7 +130,6 @@ assets/                        fonts (OFL), icon.svg (the tab icon)
 ## Placeholders to fill
 
 - `TEAM_EMAIL` in `js/modules/config.js`.
-- The setup video (Tutorial).
 - The site's address and QR code: on the kit card, in the kit app's About page and its upload hand-off.
 
 ---

@@ -8,7 +8,7 @@ import { confirmDialog } from "./ui.js";
 export function initAbout() {
   document.querySelector("[data-inat]").href = INAT_URL;
   const mail = document.querySelector("[data-email]");
-  mail.href = `mailto:${TEAM_EMAIL}?subject=${encodeURIComponent("Please remove my FungiKit study")}`;
+  mail.href = `mailto:${TEAM_EMAIL}?subject=${encodeURIComponent("Please remove my MycoKit study")}`;
   mail.textContent = `Email ${TEAM_EMAIL}`;
   // (the "Where it is kept" line went when uploads became simulated — the Privacy text now says nothing is uploaded)
   const where = document.querySelector("[data-where]");
