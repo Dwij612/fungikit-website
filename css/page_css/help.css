@@ -36,3 +36,25 @@
 .topic__body > p:first-child { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) { .topic__chev { transition: none; } }
 @media print { .topic__body[hidden] { display: block !important; } .topic__chev { display: none; } }
+
+/* ---------- other mushroom shapes (Dwij, 19 Oct 2026) ---------- */
+.shape-link { margin-top: var(--space-3); font-weight: 600; }
+.shape { margin-top: var(--space-5); padding-top: var(--space-5); border-top: var(--line) solid var(--grey-300); }
+.shape__name { font-size: var(--step-1); }
+.shape__like { margin-top: var(--space-1); }
+.shape .placement { margin-top: var(--space-3); }
+.pins { display: grid; gap: var(--space-2); margin-top: var(--space-4); padding: 0; list-style: none; }
+.pins li { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); column-gap: var(--space-2); align-items: start; }
+.pins__keys { display: flex; gap: var(--space-2); }
+/* the number is the label; the colour square matches the probe's line, so colour is never the only cue (WCAG 1.4.1) */
+.pin { display: inline-flex; align-items: center; gap: 0.3rem; font-family: var(--font-display); }
+.pin::before {
+  content: ""; flex: none; width: 0.875rem; height: 0.875rem;
+  background: var(--pin); border: var(--line) solid var(--ink); border-radius: 0.1875rem;
+}
+.pin--r { --pin: var(--ink-deep); }
+.pin--1 { --pin: var(--probe-1); }
+.pin--2 { --pin: var(--probe-2); }
+.pin--3 { --pin: var(--probe-3); }
+.pin--4 { --pin: var(--probe-4); }
+.shape__note { margin-top: var(--space-5); font-size: var(--step--1); color: var(--grey-500); }
