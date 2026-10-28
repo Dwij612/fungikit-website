@@ -222,7 +222,9 @@ async function onPublish() {
     const id = await publish(study);        // kept in this browser only, so the study can be looked at
     const link = $("[data-done-link]");
     link.href = `${ROUTES.study}?id=${encodeURIComponent(id)}&published=1`;
-    $("[data-done-remove]").innerHTML = `Want it removed later? Email <a href="mailto:${TEAM_EMAIL}?subject=${encodeURIComponent(`Please remove study ${draft.code}`)}">${TEAM_EMAIL}</a> with your recording ID, <span class="num">${esc(draft.code)}</span>.`;
+    // One <span> around the sentence: .note is a flex row, so loose text and links would each become their own
+    // narrow column, one word per line (fixed 28 Oct 2026).
+    $("[data-done-remove]").innerHTML = `<span class="note__text">Want it removed later? Email <a href="mailto:${TEAM_EMAIL}?subject=${encodeURIComponent(`Please remove study ${draft.code}`)}">${TEAM_EMAIL}</a> with your recording ID, <span class="num">${esc(draft.code)}</span>.</span>`;
     $("[data-done-mock]").hidden = !MOCK;
     show("done");
     // (mascot removed) celebrate();

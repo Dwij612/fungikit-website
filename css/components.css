@@ -418,6 +418,8 @@
 }
 .note svg { flex: none; margin-top: 0.125rem; }
 .note--plain { padding-right: var(--space-3); }          /* a note with no close button */
+.note__text { min-width: 0; overflow-wrap: break-word; }  /* the sentence in a note, as one piece */
+.note__text .num { white-space: nowrap; }                 /* a recording ID never splits */
 .note[hidden] { display: none; }
 .note__close {
   position: absolute; top: var(--space-2); right: var(--space-2);
