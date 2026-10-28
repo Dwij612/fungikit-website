@@ -3,6 +3,14 @@
 // The kit's "Prepare upload" saves one JSON file (fungikit_kit.py → /api/recordings/<id>/bundle):
 //   { format: "fungikit-bundle/1", session_code, name, started_at, length_s, events: [...], kit, csv, photos_taken }
 // The kit app's demo saves "fungikit-bundle/demo-1" with the same fields; it is accepted and marked as demo data.
+//
+// 28 Oct 2026 (Dwij, after the summative test): the photos are taken in the kit app and come INSIDE the bundle:
+//   photos: [{ slot: "mushroom" | "setup", label, type: "image/jpeg", width, height, taken_at,
+//              location: { lat, lon, simulated: true }, data: "data:image/jpeg;base64,…" }]
+// so the website has no photo step. The location is simulated: the kit app runs over plain http, where phones
+// don't share their location (see the kit app's config.js). Bundles without photos still work.
+
+import { PHOTO_MAX } from "./config.js";
 
 const FORMATS = ["fungikit-bundle/1", "fungikit-bundle/demo-1"];
 const MAX_MB = 60;
@@ -34,8 +42,34 @@ export async function readBundle(file) {
       csv: b.csv,
       demo: b.format.includes("demo"),
       endReason: b.end_reason || null,
+      photos: Array.isArray(b.photos) ? b.photos.map((p, i) => photoFrom(p, i, b.session_code)).filter(Boolean).slice(0, PHOTO_MAX) : [],
     },
     data,
+  };
+}
+
+/** One photo from the bundle → the website's photo shape ({ id, name, type, blob, lat, lon, … }), or null. */
+function photoFrom(p, i, code) {
+  const m = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(String(p?.data || ""));
+  if (!m) return null;
+  let bytes;
+  try { bytes = Uint8Array.from(atob(m[2]), (c) => c.charCodeAt(0)); } catch { return null; }
+  const lat = Number(p.location?.lat), lon = Number(p.location?.lon);
+  const ext = m[1] === "image/png" ? "png" : m[1] === "image/webp" ? "webp" : "jpg";
+  const slot = ["mushroom", "setup"].includes(p.slot) ? p.slot : `photo-${i + 1}`;
+  return {
+    id: `p-${Date.now().toString(36)}-${i}`,
+    name: `${String(code || "photo").slice(0, 16)}-${slot}.${ext}`,
+    label: p.label ? String(p.label).slice(0, 80) : null,
+    type: m[1],
+    blob: new Blob([bytes], { type: m[1] }),
+    lat: Number.isFinite(lat) ? lat : null,
+    lon: Number.isFinite(lon) ? lon : null,
+    alt: null,
+    simulated: Boolean(p.location?.simulated),
+    taken_at: p.taken_at && !isNaN(Date.parse(p.taken_at)) ? new Date(p.taken_at).toISOString() : null,
+    make: null,
+    model: null,
   };
 }
 

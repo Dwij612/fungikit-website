@@ -1,29 +1,31 @@
-// page-upload.js — W3 Upload (Flow 7): access code → bundle → photos → notes → preview → publish.
+// page-upload.js — W3 Upload (Flow 7): access code → bundle → notes → preview → publish.
 // Publishes straight away (Dwij, 5 Oct 2026). Removing a study later: email the team.
+// 28 Oct 2026 (Dwij, after the summative test): no photo step. The photos are taken in the kit app and come inside
+// the bundle (bundle.js), each with a simulated location; the bundle step shows them. "Session code" is now
+// "Recording ID", as in the kit app.
 
 import { checkAccessCode, publish, findByCode } from "./data.js";
 import { readBundle, bucket } from "./bundle.js";
-import { checkPhoto, placeText } from "./photos.js";
+import { placeText } from "./photos.js";
 import { renderStudy } from "./study-view.js";
 import { createChart } from "./trace-chart.js";
 // import { say, celebrate } from "./mascot.js";   // mascot removed from the website (Dwij, 5 Oct 2026)
-import { MOCK, PHOTO_MAX, ROUTES, TEAM_EMAIL } from "./config.js";
+import { MOCK, ROUTES, TEAM_EMAIL } from "./config.js";
 import { formatWhen, formatDuration, formatElapsed, download } from "./ui.js";
 import { esc } from "./study-view.js";
 
-const ORDER = ["code", "bundle", "photos", "notes", "preview"];
+const ORDER = ["code", "bundle", "notes", "preview"];
 const $ = (s, r = document) => r.querySelector(s);
 
 let step = "code";
 let draft = null;          // { code, name, started_at, length_s, events, csv }
-let photos = [];           // checked photos
+let photos = [];           // the photos inside the bundle
 let cleanupPreview = null;
 let codeOk = false;
 
 export function initUpload() {
   setupCode();
   setupBundle();
-  setupPhotos();
   setupNav();
   show("code", false);
   // (mascot removed) say("upload-intro", "You'll need the access code from the kit, and the file the kit saved to your phone.", "ready");
@@ -57,7 +59,6 @@ function setupNav() {
     if (step === "bundle") draft.name = $("#shown-name").value.trim().slice(0, 24) || null;
     if (step === "notes") { renderPreview(); }
     show(ORDER[i + 1]);
-    // (mascot removed) if (ORDER[i + 1] === "photos") say("upload-photos", "Photos need their location saved in them. No photos is fine too.", "ready");
     // (mascot removed) if (ORDER[i + 1] === "preview") say("upload-preview", "Check it over. Publish when you're happy.", "ready");
   }));
   $("[data-publish]").addEventListener("click", onPublish);
@@ -113,11 +114,14 @@ function setupBundle() {
       $("[data-bundle-card]").hidden = true;
       next.disabled = true;
       draft = null;
+      photos = [];
       // (mascot removed) say("bundle-bad", "That's not the file from the kit. Look for one ending in .mycokit.json.", "alert");
       return;
     }
     const b = r.bundle;
     draft = { code: b.code, name: b.name, started_at: b.started_at, length_s: b.length_s, events: b.events, csv: b.csv };
+    photos = b.photos;
+    renderPhotos();
     $("[data-b-code]").textContent = b.code;
     const when = $("[data-b-when]");
     when.textContent = dateOnly(b.started_at);
@@ -137,34 +141,8 @@ function setupBundle() {
   });
 }
 
-/* ---------------------------------------------------------------- 3. photos: location required, kept */
-
-function setupPhotos() {
-  document.querySelectorAll("[data-photo-input]").forEach((input) => input.addEventListener("change", async () => {
-    const files = [...(input.files || [])];
-    input.value = "";
-    const rejects = $("[data-photo-rejects]");
-    rejects.innerHTML = "";
-    let missingLocation = false;
-    for (const f of files) {
-      if (photos.length >= PHOTO_MAX) { addReject(`${f.name} — that's already ${PHOTO_MAX} photos, the most one study can have.`); continue; }
-      const r = await checkPhoto(f);
-      if (!r.ok) { addReject(r.why); missingLocation ||= r.noLocation; continue; }
-      photos.push(r.photo);
-    }
-    renderPhotos();
-    if (missingLocation) {
-      $("[data-location-help]").open = true;
-      // (mascot removed) say("photo-noloc", "That photo has no location saved in it. The help below shows how to keep it.", "alert");
-    } else if (files.length) {
-      // (mascot removed) say("photo-ok", "Photos added, with where they were taken.", "happy");
-    }
-  }));
-}
-
-function addReject(text) {
-  $("[data-photo-rejects]").insertAdjacentHTML("beforeend", `<li class="photo-reject">${esc(text)}</li>`);
-}
+/* ---------------------------------------------------------------- the photos, from the bundle */
+// 28 Oct 2026: was step 3, "Photos" — choose photos from the phone, each needing its own GPS location.
 
 let thumbURLs = [];
 function renderPhotos() {
@@ -180,18 +158,15 @@ function renderPhotos() {
     li.innerHTML = `
       <img src="${url}" alt="" class="photo-item__img">
       <div class="photo-item__text">
-        <span class="photo-item__name">${esc(p.name)}</span>
+        <span class="photo-item__name">${esc(p.label || p.name)}</span>
         <span class="num">${placeText(p)}</span>
         <span>${p.taken_at ? `Taken ${formatWhen(p.taken_at)}` : "Time not saved"}</span>
-      </div>
-      <button class="link-danger photo-item__del" type="button" aria-label="Remove ${esc(p.name)}">Remove</button>`;
+      </div>`;
     li.querySelector("img").addEventListener("error", (e) => { e.target.replaceWith(Object.assign(document.createElement("span"), { className: "photo-item__img photo-item__img--none", textContent: "Photo" })); }, { once: true });
-    li.querySelector("button").addEventListener("click", () => { photos.splice(i, 1); renderPhotos(); });
     list.appendChild(li);
   });
-  $("[data-photo-count]").textContent = photos.length
-    ? `${photos.length} of up to ${PHOTO_MAX} photos, each with its location.`
-    : `Up to ${PHOTO_MAX} photos.`;
+  $("[data-b-photos]").textContent = photos.length ? String(photos.length) : "None";
+  $("[data-b-photos-none]").hidden = photos.length > 0;
 }
 
 /* ---------------------------------------------------------------- 5. preview and publish */
@@ -247,7 +222,7 @@ async function onPublish() {
     const id = await publish(study);        // kept in this browser only, so the study can be looked at
     const link = $("[data-done-link]");
     link.href = `${ROUTES.study}?id=${encodeURIComponent(id)}&published=1`;
-    $("[data-done-remove]").innerHTML = `Want it removed later? Email <a href="mailto:${TEAM_EMAIL}?subject=${encodeURIComponent(`Please remove study ${draft.code}`)}">${TEAM_EMAIL}</a> with your session code, <span class="num">${esc(draft.code)}</span>.`;
+    $("[data-done-remove]").innerHTML = `Want it removed later? Email <a href="mailto:${TEAM_EMAIL}?subject=${encodeURIComponent(`Please remove study ${draft.code}`)}">${TEAM_EMAIL}</a> with your recording ID, <span class="num">${esc(draft.code)}</span>.`;
     $("[data-done-mock]").hidden = !MOCK;
     show("done");
     // (mascot removed) celebrate();
@@ -282,7 +257,7 @@ function downloadSummary() {
   const lines = [
     "MycoKit study summary",
     "",
-    `Session code: ${s.code}`,
+    `Recording ID: ${s.code}`,
     `Name shown: ${s.name || "(no name)"}`,
     `Recorded: ${dateOnly(s.started_at)}, ${time24(s.started_at)}`,
     `Length: ${formatDuration(s.length_s * 1000)}`,

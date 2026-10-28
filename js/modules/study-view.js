@@ -4,7 +4,7 @@
 import { createChart } from "./trace-chart.js";
 import { setupListen } from "./listen.js";
 import { parseCSV, bucket } from "./bundle.js";
-import { placeText, mapLink } from "./photos.js";
+import { placeText, mapLink, hasPlace } from "./photos.js";
 import { notesFor, toABC, describe, SETTINGS } from "./score.js";
 import { TEAM_EMAIL } from "./config.js";
 import { formatWhen, formatDuration, download } from "./ui.js";
@@ -24,7 +24,7 @@ export function renderStudy(root, s, { preview = false } = {}) {
   const urls = [];
   const lenMs = (s.length_s || 0) * 1000;
   const photoCount = (s.photos || []).length;
-  const located = (s.photos || [])[0];
+  const located = (s.photos || []).find(hasPlace);
   let stopListen = null;
 
   root.innerHTML = `
@@ -34,7 +34,7 @@ export function renderStudy(root, s, { preview = false } = {}) {
       <dl class="facts">
         <div><dt>Recorded</dt><dd>${whenText(s)}</dd></div>
         <div><dt>Length</dt><dd>${formatDuration(lenMs)}</dd></div>
-        <div><dt>Session code</dt><dd class="num">${esc(s.code)}</dd></div>
+        <div><dt>Recording ID</dt><dd class="num">${esc(s.code)}</dd></div>
         <div><dt>Where</dt><dd>${located ? `<a href="${mapLink(located)}" target="_blank" rel="noopener">${placeText(located)}</a>` : "Not recorded"}</dd></div>
       </dl>
       ${s.curated ? '<p class="tag tag--inat">Chosen for the project\'s iNaturalist page</p>' : ""}
@@ -104,7 +104,7 @@ export function renderStudy(root, s, { preview = false } = {}) {
       <h2 id="st-data" class="panel__h2">The data</h2>
       <p>The kit's readings, one row a second: time, seconds into the recording, and the four probes in millivolts.</p>
       ${noData ? "<p>Not on the website yet.</p>" : '<button class="btn btn--outline btn--small" type="button" data-csv>Download CSV</button>'}
-      ${preview ? "" : `<p class="field__hint study__remove">Is this your study and you'd like it removed? <a href="mailto:${TEAM_EMAIL}?subject=${encodeURIComponent(`Please remove study ${s.code}`)}">Email the team</a> with its session code.</p>`}
+      ${preview ? "" : `<p class="field__hint study__remove">Is this your study and you'd like it removed? <a href="mailto:${TEAM_EMAIL}?subject=${encodeURIComponent(`Please remove study ${s.code}`)}">Email the team</a> with its recording ID.</p>`}
     </section>`;
 
   // the signal
@@ -124,10 +124,10 @@ export function renderStudy(root, s, { preview = false } = {}) {
     const fig = document.createElement("figure");
     fig.className = "photo";
     fig.innerHTML = `
-      <img src="${url}" alt="Photo ${i + 1} of ${photoCount}${p.taken_at ? `, taken ${formatWhen(p.taken_at)}` : ""}" loading="lazy">
+      <img src="${url}" alt="Photo ${i + 1} of ${photoCount}${p.label ? `: ${esc(p.label)}` : ""}${p.taken_at ? `, taken ${formatWhen(p.taken_at)}` : ""}" loading="lazy">
       <figcaption>
         <span>${p.taken_at ? `Taken ${formatWhen(p.taken_at)}` : "Time not recorded"}${p.make || p.model ? ` · ${esc([p.make, p.model].filter(Boolean).join(" "))}` : ""}</span>
-        <a href="${mapLink(p)}" target="_blank" rel="noopener" class="num">${placeText(p)}</a>
+        ${hasPlace(p) ? `<a href="${mapLink(p)}" target="_blank" rel="noopener" class="num">${placeText(p)}</a>` : `<span>${placeText(p)}</span>`}
         ${preview ? "" : `<a href="${url}" download="${esc(p.name)}">Original file</a>`}
       </figcaption>`;
     fig.querySelector("img").addEventListener("error", (e) => {

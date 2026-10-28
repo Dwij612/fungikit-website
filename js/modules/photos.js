@@ -1,5 +1,10 @@
-// photos.js — checking photos before upload (W-03).
+// photos.js — photo locations, and (until 28 Oct 2026) checking photos chosen on the website (W-03).
 //
+// 28 Oct 2026 (Dwij, after the summative test): photos are now taken in the kit app and arrive inside the bundle
+// (bundle.js), with a SIMULATED location. checkPhoto() below is no longer used by the upload page; it is kept for
+// the day the website takes photos from the phone again. placeText() marks a simulated location as such.
+//
+// Earlier rule:
 // Rule (Dwij, 5 Oct 2026): the photo's own location metadata (GPS EXIF) is needed and is KEPT, never stripped.
 // A photo without it is refused. No photos at all is fine.
 //
@@ -51,10 +56,12 @@ function guessType(name = "") {
   return { jpg: "image/jpeg", jpeg: "image/jpeg", heic: "image/heic", heif: "image/heif", png: "image/png", tif: "image/tiff", tiff: "image/tiff", webp: "image/webp" }[ext] || "application/octet-stream";
 }
 
-/** "-27.49930, 153.01440" and a link that opens the spot on OpenStreetMap. */
+/** "-27.49930, 153.01440" (with "simulated" when it is) and a link that opens the spot on OpenStreetMap. */
 export function placeText(p) {
-  return `${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}`;
+  if (!hasPlace(p)) return "Location not recorded";
+  return `${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}${p.simulated ? " (simulated)" : ""}`;
 }
+export const hasPlace = (p) => Boolean(p) && Number.isFinite(p.lat) && Number.isFinite(p.lon);
 export function mapLink(p) {
   return `https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=19/${p.lat}/${p.lon}`;
 }

@@ -62,8 +62,9 @@
         <!-- Uploads are SIMULATED by design (Dwij, 5 Oct 2026): the thesis is about interaction design and the
              citizen-science flow, not about storing people's data. Nothing is sent to a server. -->
         <p><strong>Nothing is uploaded.</strong> This website is part of a thesis on interaction design and citizen science. You can go through every step of sharing a recording, but the upload is simulated: your recording, notes and photos never leave your phone, and no server keeps them.</p>
-        <p><strong>What a shared study holds:</strong> the recording (the four probes, one reading a second), the session code, the date, the name you chose to show (if any), your notes and your photos.</p>
-        <p><strong>Photos stay exactly as you took them, with their metadata</strong> — where each was taken (its GPS location), when, and which phone took it. The study page shows the location and links to it on a map.</p>
+        <p><strong>What a shared study holds:</strong> the recording (the four probes, one reading a second), the recording ID, the date, the name you chose to show (if any), your notes and your photos.</p>
+        <!-- 28 Oct 2026 (Dwij): photos are taken in the kit app and come inside the bundle; the location is simulated. -->
+        <p><strong>Photos are taken in the kit app</strong> and come inside the bundle, with when and where each was taken. In this prototype the location is simulated: the kit app runs on the kit's own Wi-Fi, where phones don't share their location. The study page shows the location and links to it on a map.</p>
         <p><strong>Who can see it:</strong> only you, in this browser on this phone. The example studies are the thesis's own recordings.</p>
         <p><strong>For how long:</strong> until you clear this browser's data, or use <a href="#clear">Clear what I've shared</a> below.</p>
       </div>
@@ -71,7 +72,7 @@
 
     <section class="panel" id="remove" aria-labelledby="remove-title">
       <h2 id="remove-title" class="panel__h2">Removing a study</h2>
-      <p>Email the project team with your study's session code (it looks like <span class="num">FK-7Q4M</span>) and we'll remove it — photos, notes and data. In this simulation your study is only on your phone, so you can also <a href="#clear">clear it yourself</a>.</p>
+      <p>Email the project team with your study's recording ID (it looks like <span class="num">FK-7Q4M</span>) and we'll remove it — photos, notes and data. In this simulation your study is only on your phone, so you can also <a href="#clear">clear it yourself</a>.</p>
       <p><a class="btn btn--secondary btn--small" href="#" data-email>Email the team</a></p>
     </section>
 

@@ -30,8 +30,8 @@ export const ROUTES = {
   team:     "team.html",
 };
 
-// Photos (W-03): every photo must carry its location in the photo's own metadata (GPS EXIF). It is kept,
-// never stripped (Dwij, 5 Oct 2026). Photos without a location are refused, with help on how to keep it.
+// Photos (W-03). 28 Oct 2026 (Dwij): taken in the kit app and read from the bundle (bundle.js), at most PHOTO_MAX,
+// each with a SIMULATED location. (5 Oct – 28 Oct 2026: chosen here, each needing its own GPS location.)
 export const PHOTO_MAX = 6;
 export const PHOTO_MAX_MB = 25;
 
