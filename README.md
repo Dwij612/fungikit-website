@@ -21,7 +21,7 @@ behind it (it was decided after the interviews), so its pages stay marked design
 | W1 Home | `index.html` | what the project is, latest studies, how it works |
 | W2 Studies | `studies.html` | W-10 gallery, newest first |
 | W2a A study | `study.html?id=…` | W-09 photos · date · trace · notes · place; W-14 CSV; **sheet music** (W-17) |
-| W3 Upload | `upload.html` | W-01 access code · W-02 bundle · W-03 photos · W-04 notes · W-06 preview · publish |
+| W3 Upload | `upload.html` | W-01 access code · W-02 bundle (with its photos) · W-04 notes · W-06 preview · publish |
 | W4 Tutorial | `tutorial.html` | W-11 (the kit app's Help page, reachable before joining the kit) |
 | W5 About | `about.html` | W-13 iNaturalist link · W-08 privacy · W-07 removing a study |
 | Team | `team.html` (footer link only) | W-21 hide a study · W-20 choose for iNaturalist · remove for good |
@@ -34,19 +34,22 @@ Kept out of search engines (W-19): `robots.txt`, a `noindex` meta tag on every p
 - **Uploads are simulated** — the full flow, nothing sent or stored on a server. (Replaces the earlier
   "mock first, then live on Supabase" plan.)
 - **Publish straight away.** The team can hide a study afterwards.
-- **Photos must carry their location, and it is kept.** A photo whose metadata has no GPS position is refused,
-  with help on how to keep it; no photos at all is fine. The original file is stored as chosen — all of its
-  metadata included — and the study page shows each photo's location (with a map link), time taken and camera.
-- **Removing a study: contributors email the team** with the session code (kept as part of the flow). In the
+- **Photos come inside the bundle (28 Oct 2026, after the summative test).** They are taken in the kit app at
+  Prepare upload, so the upload has no photo step any more (access code → bundle → notes → preview). Each photo
+  carries a **simulated** location, shown as "(simulated)": the kit app is served over http on the kit's offline
+  Wi-Fi, and browsers only share the phone's location with https pages. Future work: https on the kit, then ask for
+  the location when the photo is taken. (5–28 Oct 2026: photos were chosen here and had to carry their own GPS
+  location — see the section below, kept for reference.)
+- **Removing a study: contributors email the team** with the recording ID (was "session code"). In the
   simulation they can also use About → **Clear what I've shared**.
 - **No mascot on the website**; study cards show only the title ("Test 1", "Test 2"), date, time and length;
   body text is 15px on phones; the footer is small and sits at the bottom of the screen.
 - **Scope:** used in and around the lab, by people who know the project — not public collection.
 - **Sheet music from the CSV** (see below), now rather than later.
 
-## Photos and location — what phones do
+## Photos and location — what phones do (until 28 Oct 2026)
 
-Phones protect location when a website asks for a photo, so the upload page explains how to keep it:
+Phones protect location when a website asks for a photo, so the upload page explained how to keep it:
 
 - **iPhone (iOS 17 and later):** in the photo picker, tap **Options** and turn **Location** on. Or save the photo to
   Files and use **Choose from Files**. Location Services must be on for the Camera when the photo is taken.
@@ -115,7 +118,7 @@ js/modules/data.js             every read and write — IndexedDB in this browse
 js/modules/seed.js             loads the example studies listed in examples/examples.json
 examples/                      the example studies' files: Test 1's data, Test 2's photos (copies from the Thesis folder)
 js/modules/bundle.js           reads the kit's bundle and CSV (kit, kit demo, and older logger columns)
-js/modules/photos.js           checks a photo has a location; reads time taken and camera
+js/modules/photos.js           photo locations (marks simulated ones); the old photo check, unused since 28 Oct 2026
 js/modules/score.js            sheet music: the sonification numbers → ABC notation
 js/modules/study-view.js       draws one study (study page and upload preview)
 js/modules/cards.js            a study as a card
@@ -137,7 +140,7 @@ assets/                        fonts (OFL), icon.svg (the tab icon)
 ## Why uploads are simulated
 
 Dwij, 5 Oct 2026: the thesis is about interaction design — the citizen-science user flow from kit to website —
-not about back ends or data security. So the website runs the whole flow (access code → recording file →
+not about back ends or data security. So the website runs the whole flow (access code → recording file, with its
 photos → notes → preview → **Publish**, with a short "Uploading…" bar → done → the study on the Studies page),
 but nothing is sent anywhere and the project holds nobody's data. The page says so plainly: a line at the top of
 Upload, the done screen, the **Simulation** badge in the header, and About → Privacy.

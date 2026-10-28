@@ -31,15 +31,17 @@
 
   <main id="main" class="site-main" tabindex="-1">
 
-    <!-- ===== W3 Upload (Flow 7): access code → bundle → photos → notes → preview → publish ===== -->
+    <!-- ===== W3 Upload (Flow 7): access code → bundle → notes → preview → publish =====
+         28 Oct 2026 (Dwij, after the summative test): no photo step. The photos are taken in the kit app and come
+         inside the bundle, with a simulated location; the bundle step shows them. -->
     <section class="panel" aria-labelledby="upload-title">
       <p class="eyebrow">Upload</p>
       <h1 id="upload-title" class="panel__title">Share your recording</h1>
       <!-- Uploads are SIMULATED by design (Dwij, 5 Oct 2026): the whole flow works, nothing is sent anywhere. -->
       <p class="sim-note">Sharing here is simulated for the thesis study. You go through every step, but nothing is uploaded: your recording and photos stay on this phone.</p>
-      <p class="upload__progress" data-progress aria-live="polite">Step 1 of 5</p>
+      <p class="upload__progress" data-progress aria-live="polite">Step 1 of 4</p>
       <ol class="stepper" aria-hidden="true">
-        <li data-dot="code"></li><li data-dot="bundle"></li><li data-dot="photos"></li><li data-dot="notes"></li><li data-dot="preview"></li>
+        <li data-dot="code"></li><li data-dot="bundle"></li><li data-dot="notes"></li><li data-dot="preview"></li>
       </ol>
     </section>
 
@@ -60,7 +62,7 @@
     <!-- 2. the bundle from the kit (W-02) -->
     <section class="panel step" data-step="bundle" aria-labelledby="s2-title" hidden>
       <h2 id="s2-title" class="panel__h2" tabindex="-1">Your recording</h2>
-      <p class="step__lead">On the kit you pressed <strong>Prepare upload</strong>. That saved one file to your phone, named with your session code and ending in <code class="file-ext">.mycokit.json</code></p>
+      <p class="step__lead">On the kit you pressed <strong>Prepare upload</strong>. That saved one file to your phone, named with your recording ID and ending in <code class="file-ext">.mycokit.json</code>. Your photos are inside it.</p>
       <div class="field">
         <label class="btn btn--secondary file-btn" for="bundle-file">Choose the file</label>
         <input class="visually-hidden" id="bundle-file" type="file" accept=".json,application/json" data-bundle-input aria-describedby="bundle-hint bundle-error">
@@ -73,12 +75,16 @@
       </div>
       <div class="bundle-card" data-bundle-card hidden>
         <dl class="facts">
-          <div><dt>Session code</dt><dd class="num" data-b-code>—</dd></div>
+          <div><dt>Recording ID</dt><dd class="num" data-b-code>—</dd></div>
           <div><dt>Recorded</dt><dd data-b-when>—</dd></div>
           <div><dt>Length</dt><dd data-b-length>—</dd></div>
           <div><dt>Notes</dt><dd data-b-events>—</dd></div>
+          <div><dt>Photos</dt><dd data-b-photos>—</dd></div>
         </dl>
         <div class="bundle-card__chart" data-b-chart></div>
+        <!-- the photos taken in the kit app (location simulated in this prototype) -->
+        <ul class="photo-list" data-photo-list aria-label="Photos in this bundle"></ul>
+        <p class="note note--plain" data-b-photos-none hidden>No photos in this bundle. That's fine — the study is shared without them.</p>
         <p class="note note--plain" data-b-demo hidden>This bundle came from the kit app's demo, so its data is made up. It can still be uploaded to try the website.</p>
         <p class="note note--plain" data-b-again hidden>This recording was already shared from this browser. Uploading it again makes a second study.</p>
         <div class="field">
@@ -93,39 +99,9 @@
       </div>
     </section>
 
-    <!-- 3. photos (W-03): optional, but every photo must carry its location -->
-    <section class="panel step" data-step="photos" aria-labelledby="s3-title" hidden>
-      <h2 id="s3-title" class="panel__h2" tabindex="-1">Photos <span class="field__optional">(optional)</span></h2>
-      <p>The close-up and the whole setup you took on the kit's reminder. <strong>Each photo needs its location saved in it</strong> — that's how the project knows where the mushroom was. A photo without a location can't be added. No photos is fine too.</p>
-      <div class="btn-row">
-        <label class="btn btn--secondary file-btn" for="photo-file">Choose photos</label>
-        <label class="btn btn--outline file-btn" for="photo-file-files">Choose from Files</label>
-      </div>
-      <!-- Two inputs on purpose: with accept="image/*" phones open the photo picker, which can drop the location;
-           with no accept they open the Files browser, which hands over the original file. -->
-      <input class="visually-hidden" id="photo-file" type="file" accept="image/*,.heic,.heif" multiple data-photo-input>
-      <input class="visually-hidden" id="photo-file-files" type="file" multiple data-photo-input>
-      <p class="field__hint" data-photo-count>Up to 6 photos.</p>
+    <!-- 3. photos (W-03): removed 28 Oct 2026 (Dwij). The photos come inside the bundle (step 2). -->
 
-      <ul class="photo-list" data-photo-list aria-label="Photos to add"></ul>
-      <ul class="photo-rejects" data-photo-rejects aria-live="polite"></ul>
-
-      <details class="explain" data-location-help>
-        <summary>A photo says "no location"?</summary>
-        <div class="explain__body">
-          <p><strong>Location has to be on when the photo is taken.</strong> iPhone: Settings → Privacy &amp; Security → Location Services → Camera → While Using. Android: in the Camera app's settings, turn on "Location tags".</p>
-          <p><strong>iPhone, choosing the photo:</strong> in the photo picker, tap <strong>Options</strong> at the top and turn <strong>Location</strong> on before you tap Done. Or save the photo to Files first and use <strong>Choose from Files</strong>.</p>
-          <p><strong>Android:</strong> recent versions remove the location when a website asks for a photo. If it keeps saying "no location", upload from a computer instead: copy the photo across with a cable, then open this page there.</p>
-        </div>
-      </details>
-
-      <div class="step__nav">
-        <button class="btn btn--quiet btn--small" type="button" data-back>Back</button>
-        <button class="btn btn--primary" type="button" data-next>Continue</button>
-      </div>
-    </section>
-
-    <!-- 4. notes (W-04) -->
+    <!-- 3. notes (W-04) -->
     <section class="panel step" data-step="notes" aria-labelledby="s4-title" hidden>
       <h2 id="s4-title" class="panel__h2" tabindex="-1">What did you notice?</h2>
       <div class="field">
@@ -139,11 +115,11 @@
       </div>
     </section>
 
-    <!-- 5. preview (W-06), then publish -->
+    <!-- 4. preview (W-06), then publish -->
     <section class="step" data-step="preview" aria-labelledby="s5-title" hidden>
       <div class="panel">
         <h2 id="s5-title" class="panel__h2" tabindex="-1">Preview</h2>
-        <p>This is how your study looks on the website, <strong>including where each photo was taken</strong>.</p>
+        <p>This is how your study looks on the website, <strong>including where each photo was taken</strong> (simulated in this prototype).</p>
         <button class="btn btn--outline btn--small preview__download" type="button" data-download-summary>Download summary</button>
       </div>
       <div class="preview" data-preview></div>
