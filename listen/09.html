@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>9. Halfdome single cycle: listen</title>
+<style>
+@font-face { font-family: "Crimson Text"; src: url("crimson-regular.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Crimson Text"; src: url("crimson-semibold.woff2") format("woff2"); font-weight: 600; }
+* { box-sizing: border-box; }
+html { background: #F2E7E2; }
+body { margin: 0; font-family: "Crimson Text", Georgia, serif; color: #2B2F3C; line-height: 1.4; }
+main { max-width: 44rem; margin: 0 auto; padding: 1.5rem 1rem 2.5rem; }
+h1 { font-size: 1.45rem; font-weight: 600; margin: 0 0 1rem; }
+h1 span { font-weight: 400; }
+.graph { position: relative; }
+.graph img { display: block; width: 100%; height: auto; }
+.playhead { position: absolute; top: 1.85%; bottom: 17.63%; width: 2px; background: #9036FC; left: 11.26%; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.playing .playhead { opacity: 1; }
+button { font: inherit; font-size: 1.25rem; font-weight: 600; margin: 1.25rem 0 .75rem; padding: .7rem 1.6rem; border: 2px solid #2B2F3C; border-radius: 999px; background: #2B2F3C; color: #F2E7E2; cursor: pointer; min-height: 3rem; }
+button:focus-visible { outline: 3px solid #9036FC; outline-offset: 3px; }
+p { margin: .4rem 0; font-size: 1.1rem; }
+.small { font-size: 1rem; color: #4A4D58; }
+audio { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>9. ‘Halfdome’ single cycle, <span>2.1 minute recording, lion’s mane</span></h1>
+  <div class="graph" id="graph">
+    <img src="graph_09.png" alt="Voltage over 2.1 minutes from the lion’s mane recording">
+    <div class="playhead" id="head"></div>
+  </div>
+  <button id="play" type="button">Play</button>
+  <p>2.1 minutes of signal played in 20 seconds, 6&times; faster than real time.</p>
+  <p class="small">Higher voltage plays a higher note. The purple line shows where you are in the recording.</p>
+  <audio id="audio" src="sound_09.mp3" preload="auto"></audio>
+</main>
+<script>
+const a = document.getElementById("audio"), b = document.getElementById("play"),
+      g = document.getElementById("graph"), h = document.getElementById("head");
+const L = 11.26, W = 87.74;
+b.addEventListener("click", () => { if (a.paused) a.play(); else a.pause(); });
+a.addEventListener("play", () => { b.textContent = "Pause"; g.classList.add("playing"); tick(); });
+a.addEventListener("pause", () => { b.textContent = a.ended ? "Play again" : "Play"; });
+a.addEventListener("ended", () => { g.classList.remove("playing"); b.textContent = "Play again"; });
+function tick() {
+  if (a.duration) h.style.left = (L + W * a.currentTime / a.duration) + "%";
+  if (!a.paused) requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
